@@ -25,6 +25,7 @@ import { ProductCard } from './components/ProductCard';
 import { ShowcaseCarousel } from './components/ShowcaseCarousel';
 import { CATALOG_ITEMS, CATEGORY_ORDER, type CatalogItem } from './data/catalog';
 import { TRANSLATIONS, type CategoryId, type Language } from './data/translations';
+import { safeScrollIntoView, safeScrollToTop } from './utils/dom';
 
 const SECTION_ICONS: Record<CategoryId, LucideIcon> = {
   school: GraduationCap,
@@ -43,11 +44,14 @@ function isKurdistanNighttime(): boolean {
     const hourStr = new Intl.DateTimeFormat('en-US', {
       timeZone: 'Asia/Baghdad',
       hour: 'numeric',
+      hour12: false,
       hourCycle: 'h23',
     }).format(new Date());
-    const hour = parseInt(hourStr, 10) % 24;
-    if (!Number.isNaN(hour)) {
-      return hour >= 18 || hour < 6;
+    if (!/[a-zA-Z]/.test(hourStr)) {
+      const hour = parseInt(hourStr, 10) % 24;
+      if (!Number.isNaN(hour)) {
+        return hour >= 18 || hour < 6;
+      }
     }
   } catch {
     // fallback to UTC+3 calculation
@@ -250,10 +254,7 @@ export default function App() {
 
   const handleOpenCategorySection = (catId: CategoryId) => {
     setActiveCategory(catId);
-    const catalogEl = document.getElementById('catalog-root');
-    if (catalogEl) {
-      catalogEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    safeScrollIntoView(document.getElementById('catalog-root'), 'start');
   };
 
   const handleGoHome = () => {
@@ -261,7 +262,7 @@ export default function App() {
     setAccountModalOpen(false);
     setSearchQuery('');
     setActiveCategory('all');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    safeScrollToTop();
   };
 
   const handleFocusSearch = () => {
@@ -269,12 +270,16 @@ export default function App() {
     setAccountModalOpen(false);
     const input = document.getElementById('store-search-input') as HTMLInputElement | null;
     if (input) {
-      input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      safeScrollIntoView(input, 'center');
       window.setTimeout(() => {
-        input.focus({ preventScroll: true });
+        try {
+          input.focus({ preventScroll: true });
+        } catch {
+          input.focus();
+        }
       }, 150);
     } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      safeScrollToTop();
     }
   };
 
@@ -289,7 +294,7 @@ export default function App() {
   return (
     <div
       dir={t.dir}
-      className="min-h-screen flex flex-col pb-16 bg-white dark:bg-[#111111] text-neutral-900 dark:text-neutral-100 transition-colors duration-200"
+      className="min-h-screen-safe flex flex-col pb-safe-bottom-nav bg-white dark:bg-[#111111] text-neutral-900 dark:text-neutral-100 transition-colors duration-200"
     >
       <Navbar
         lang={lang}
@@ -305,7 +310,7 @@ export default function App() {
         onOpenAccountModal={() => setAccountModalOpen(true)}
       />
 
-      <main className="flex-1">
+      <main className="flex-1 overflow-x-hidden">
         <HeroSection
           t={t}
           searchQuery={searchQuery}

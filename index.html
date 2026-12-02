@@ -2,7 +2,16 @@
 <html lang="ku" dir="rtl">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="theme-color" content="#FAFAFB" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="زانیار" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <title>Zanyar Stationery | پەڕاوگەی زانیار | قرطاسية زانيار</title>
     <meta name="description" content="Zanyar Stationery (پەڕاوگەی زانیار / قرطاسية زانيار) — School supplies, office essentials, printing & photocopying services, and art materials." />
     <meta property="og:title" content="Zanyar Stationery | پەڕاوگەی زانیار" />
@@ -12,26 +21,43 @@
     <script>
       (function () {
         try {
-          var manual = localStorage.getItem('zanyar_theme_manual');
+          var manual = null;
+          try {
+            manual = localStorage.getItem('zanyar_theme_manual');
+          } catch (storageErr) {
+            manual = null;
+          }
           var isDark = true;
           if (manual === 'dark') {
             isDark = true;
           } else if (manual === 'light') {
             isDark = false;
           } else {
-            var hourStr = new Intl.DateTimeFormat('en-US', {
-              timeZone: 'Asia/Baghdad',
-              hour: 'numeric',
-              hourCycle: 'h23'
-            }).format(new Date());
-            var hour = parseInt(hourStr, 10) % 24;
+            var hour = NaN;
+            try {
+              var hourStr = new Intl.DateTimeFormat('en-US', {
+                timeZone: 'Asia/Baghdad',
+                hour: 'numeric',
+                hour12: false,
+                hourCycle: 'h23'
+              }).format(new Date());
+              if (!/[a-zA-Z]/.test(hourStr)) {
+                hour = parseInt(hourStr, 10) % 24;
+              }
+            } catch (intlErr) {
+              hour = NaN;
+            }
             if (isNaN(hour)) {
               var now = new Date();
               hour = (now.getUTCHours() + 3) % 24;
             }
             isDark = hour >= 18 || hour < 6;
           }
-          document.documentElement.classList.toggle('dark', isDark);
+          if (isDark) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
         } catch (e) {
           document.documentElement.classList.add('dark');
         }

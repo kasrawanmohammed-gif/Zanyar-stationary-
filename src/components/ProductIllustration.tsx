@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import type { IllustrationKey } from '../data/catalog';
 
 interface ProductIllustrationProps {
@@ -6,6 +7,9 @@ interface ProductIllustrationProps {
 }
 
 export function ProductIllustration({ kind, className = '' }: ProductIllustrationProps) {
+  const uid = useId().replace(/:/g, '');
+  const patternId = `grid-${kind}-${uid}`;
+
   return (
     <div
       className={`relative flex items-center justify-center w-full h-full overflow-hidden bg-[#F5F5F6] dark:bg-[#19191B] transition-colors duration-200 ${className}`}
@@ -16,7 +20,7 @@ export function ProductIllustration({ kind, className = '' }: ProductIllustratio
         aria-hidden="true"
       >
         <defs>
-          <pattern id={`grid-${kind}`} width="24" height="24" patternUnits="userSpaceOnUse">
+          <pattern id={patternId} width="24" height="24" patternUnits="userSpaceOnUse">
             <path
               d="M 24 0 L 0 0 0 24"
               fill="none"
@@ -26,7 +30,7 @@ export function ProductIllustration({ kind, className = '' }: ProductIllustratio
             />
           </pattern>
         </defs>
-        <rect width="100%" height="100%" fill={`url(#grid-${kind})`} />
+        <rect width="100%" height="100%" fill={`url(#${patternId})`} />
       </svg>
 
       {/* Studio subject SVG */}

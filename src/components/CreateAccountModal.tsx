@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { CheckCircle2, Eye, EyeOff, LogOut, UserPlus, X } from 'lucide-react';
 import type { TranslationStrings } from '../data/translations';
+import { useBodyScrollLock } from '../utils/dom';
 
 export interface CustomerAccount {
   name: string;
@@ -29,6 +30,8 @@ export function CreateAccountModal({
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useBodyScrollLock(isOpen);
 
   useEffect(() => {
     if (!isOpen) {
@@ -76,7 +79,7 @@ export function CreateAccountModal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md rounded-2xl border border-neutral-200 dark:border-white/12 bg-white dark:bg-[#17171A] shadow-2xl overflow-hidden"
+        className="w-full max-w-md max-h-modal-safe overflow-y-auto scroll-touch rounded-2xl border border-neutral-200 dark:border-white/12 bg-white dark:bg-[#17171A] shadow-2xl"
       >
         {/* Header */}
         <div className="flex items-start justify-between gap-4 border-b border-neutral-200 dark:border-white/10 px-6 py-4">
@@ -157,7 +160,7 @@ export function CreateAccountModal({
                 onChange={(e) => setName(e.target.value)}
                 placeholder={t.account.namePlaceholder}
                 autoComplete="name"
-                className="w-full h-11 rounded-lg border border-neutral-300 dark:border-white/15 bg-neutral-50 dark:bg-[#111113] px-3.5 text-sm text-neutral-900 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-500 focus:border-[#F37021] focus:outline-none focus:ring-2 focus:ring-[#F37021]/25"
+                className="w-full h-11 rounded-lg border border-neutral-300 dark:border-white/15 bg-neutral-50 dark:bg-[#111113] px-3.5 text-base sm:text-sm text-neutral-900 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-500 focus:border-[#F37021] focus:outline-none focus:ring-2 focus:ring-[#F37021]/25"
               />
             </div>
 
@@ -175,7 +178,7 @@ export function CreateAccountModal({
                 onChange={(e) => setContact(e.target.value)}
                 placeholder={t.account.contactPlaceholder}
                 autoComplete="username"
-                className="w-full h-11 rounded-lg border border-neutral-300 dark:border-white/15 bg-neutral-50 dark:bg-[#111113] px-3.5 text-sm text-neutral-900 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-500 focus:border-[#F37021] focus:outline-none focus:ring-2 focus:ring-[#F37021]/25"
+                className="w-full h-11 rounded-lg border border-neutral-300 dark:border-white/15 bg-neutral-50 dark:bg-[#111113] px-3.5 text-base sm:text-sm text-neutral-900 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-500 focus:border-[#F37021] focus:outline-none focus:ring-2 focus:ring-[#F37021]/25"
               />
             </div>
 
@@ -194,7 +197,7 @@ export function CreateAccountModal({
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder={t.account.passwordPlaceholder}
                   autoComplete="new-password"
-                  className="w-full h-11 rounded-lg border border-neutral-300 dark:border-white/15 bg-neutral-50 dark:bg-[#111113] ps-3.5 pe-11 text-sm text-neutral-900 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-500 focus:border-[#F37021] focus:outline-none focus:ring-2 focus:ring-[#F37021]/25"
+                  className="w-full h-11 rounded-lg border border-neutral-300 dark:border-white/15 bg-neutral-50 dark:bg-[#111113] ps-3.5 pe-11 text-base sm:text-sm text-neutral-900 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-500 focus:border-[#F37021] focus:outline-none focus:ring-2 focus:ring-[#F37021]/25"
                 />
                 <button
                   type="button"

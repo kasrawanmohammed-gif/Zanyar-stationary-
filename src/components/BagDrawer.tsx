@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { formatPrice, type CatalogItem } from '../data/catalog';
 import type { Language, TranslationStrings } from '../data/translations';
+import { copyTextSafe, useBodyScrollLock } from '../utils/dom';
 
 export interface BagEntry {
   item: CatalogItem;
@@ -50,6 +51,8 @@ export function BagDrawer({
   const [copied, setCopied] = useState(false);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [channelCopied, setChannelCopied] = useState(false);
+
+  useBodyScrollLock(isOpen);
 
   useEffect(() => {
     if (!isOpen) {
@@ -101,11 +104,7 @@ export function BagDrawer({
   const viberUrl = `viber://chat?number=%2B${STORE_PHONE_INTL}`;
 
   const copyTextToClipboard = async (onDone: () => void) => {
-    try {
-      await navigator.clipboard.writeText(formattedOrderMessage);
-    } catch {
-      // ignore clipboard permissions error
-    }
+    await copyTextSafe(formattedOrderMessage);
     onDone();
   };
 
@@ -135,7 +134,7 @@ export function BagDrawer({
     >
       <aside
         onClick={(e) => e.stopPropagation()}
-        className="flex h-full w-full max-w-md flex-col bg-white dark:bg-[#141416] border-s border-neutral-200 dark:border-white/10 shadow-2xl"
+        className="flex h-screen-safe w-full max-w-md flex-col bg-white dark:bg-[#141416] border-s border-neutral-200 dark:border-white/10 shadow-2xl"
       >
         {/* Header */}
         <div className="flex items-center justify-between border-b border-neutral-200 dark:border-white/10 px-5 py-4">
@@ -158,7 +157,7 @@ export function BagDrawer({
         </div>
 
         {/* Body */}
-        <div className="flex-1 overflow-y-auto p-5">
+        <div className="flex-1 overflow-y-auto scroll-touch p-5">
           {entries.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center text-center gap-3 py-12">
               <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-neutral-100 dark:bg-[#1E1E22] text-[#F37021]">
@@ -295,7 +294,7 @@ export function BagDrawer({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-2xl border border-neutral-200 dark:border-white/12 bg-white dark:bg-[#17171A] shadow-2xl overflow-hidden"
+            className="w-full max-w-md max-h-modal-safe overflow-y-auto scroll-touch rounded-2xl border border-neutral-200 dark:border-white/12 bg-white dark:bg-[#17171A] shadow-2xl"
           >
             {/* Modal Header */}
             <div className="flex items-start justify-between gap-4 border-b border-neutral-200 dark:border-white/10 px-5 py-4">

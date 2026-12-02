@@ -88,7 +88,7 @@ export function HeroSection({
               onBlur={() => onSearchFocusChange?.(false)}
               placeholder={searchPlaceholder}
               aria-label={searchPlaceholder}
-              className="w-full h-11 rounded-xl border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#1B1B1E] ps-10 pe-10 text-sm text-neutral-900 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-500 focus:border-[#F37021] focus:outline-none focus:ring-2 focus:ring-[#F37021]/25 transition-colors duration-150"
+              className="w-full h-11 rounded-xl border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#1B1B1E] ps-10 pe-10 text-base sm:text-sm text-neutral-900 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-500 focus:border-[#F37021] focus:outline-none focus:ring-2 focus:ring-[#F37021]/25 transition-colors duration-150"
             />
             {searchQuery.trim().length > 0 && (
               <button
@@ -105,7 +105,7 @@ export function HeroSection({
           <div
             role="tablist"
             aria-label={t.controls.departmentsLabel}
-            className="flex flex-nowrap md:flex-wrap items-center gap-2 overflow-x-auto md:overflow-visible no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 py-0.5"
+            className="flex flex-nowrap md:flex-wrap items-center gap-2 overflow-x-auto md:overflow-visible no-scrollbar scroll-touch -mx-4 px-4 sm:mx-0 sm:px-0 py-0.5"
           >
             <button
               type="button"

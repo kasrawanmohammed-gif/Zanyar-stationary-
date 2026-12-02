@@ -37,8 +37,8 @@ export function ProductCard({
       <div
         className={
           isHorizontal
-            ? 'aspect-[16/10] sm:aspect-auto sm:w-44 shrink-0 border-b sm:border-b-0 sm:border-e border-neutral-100 dark:border-white/8 overflow-hidden'
-            : 'aspect-[16/10] w-full border-b border-neutral-100 dark:border-white/8 overflow-hidden'
+            ? 'aspect-[16/10] min-h-[148px] sm:min-h-[156px] sm:aspect-auto sm:w-44 shrink-0 border-b sm:border-b-0 sm:border-e border-neutral-100 dark:border-white/8 overflow-hidden'
+            : 'aspect-[16/10] min-h-[156px] w-full border-b border-neutral-100 dark:border-white/8 overflow-hidden'
         }
       >
         <ProductIllustration kind={item.illustration} />

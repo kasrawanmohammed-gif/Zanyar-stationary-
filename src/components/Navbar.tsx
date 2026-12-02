@@ -19,6 +19,8 @@ import { CATALOG_ITEMS } from '../data/catalog';
 import type { CategoryId, Language, TranslationStrings } from '../data/translations';
 import { BrandLogo } from './BrandLogo';
 import type { CustomerAccount } from './CreateAccountModal';
+import { PWAInstallButton } from './PWAInstallButton';
+import { safeScrollIntoView, safeScrollToTop, useBodyScrollLock } from '../utils/dom';
 
 interface NavbarProps {
   lang: Language;
@@ -57,6 +59,8 @@ export function Navbar({
   const [langMenuOpen, setLangMenuOpen] = useState(false);
   const langMenuRef = useRef<HTMLDivElement>(null);
 
+  useBodyScrollLock(drawerOpen);
+
   useEffect(() => {
     if (!drawerOpen) return;
     const onKey = (e: KeyboardEvent) => {
@@ -71,16 +75,18 @@ export function Navbar({
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setLangMenuOpen(false);
     };
-    const onClickOutside = (e: MouseEvent) => {
+    const onClickOutside = (e: MouseEvent | TouchEvent) => {
       if (langMenuRef.current && !langMenuRef.current.contains(e.target as Node)) {
         setLangMenuOpen(false);
       }
     };
     window.addEventListener('keydown', onKey);
     document.addEventListener('mousedown', onClickOutside);
+    document.addEventListener('touchstart', onClickOutside, { passive: true });
     return () => {
       window.removeEventListener('keydown', onKey);
       document.removeEventListener('mousedown', onClickOutside);
+      document.removeEventListener('touchstart', onClickOutside);
     };
   }, [langMenuOpen]);
 
@@ -102,9 +108,7 @@ export function Navbar({
     requestAnimationFrame(() => {
       const targetId = id === 'all' ? 'catalog-root' : `category-${id}`;
       const target = document.getElementById(targetId) ?? document.getElementById('catalog-root');
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+      safeScrollIntoView(target, 'start');
     });
   };
 
@@ -128,7 +132,7 @@ export function Navbar({
               href="#top"
               onClick={(e) => {
                 e.preventDefault();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                safeScrollToTop();
               }}
               className="flex items-center gap-2 sm:gap-2.5 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F37021] rounded-lg"
             >
@@ -231,6 +235,9 @@ export function Navbar({
               </button>
             </div>
 
+            {/* Compact Install App Button (shown only when browser triggers installability) */}
+            <PWAInstallButton t={t} variant="header" />
+
             {/* Subtle Create Account Button in Header */}
             <button
               type="button"
@@ -278,7 +285,7 @@ export function Navbar({
         >
           <aside
             onClick={(e) => e.stopPropagation()}
-            className="flex h-full w-full max-w-xs sm:max-w-sm flex-col bg-white dark:bg-[#141416] border-e border-neutral-200 dark:border-white/10 shadow-2xl"
+            className="flex h-screen-safe w-full max-w-xs sm:max-w-sm flex-col bg-white dark:bg-[#141416] border-e border-neutral-200 dark:border-white/10 shadow-2xl"
           >
             {/* Drawer Header */}
             <div className="flex items-center justify-between border-b border-neutral-200 dark:border-white/10 px-5 py-4">
@@ -305,7 +312,7 @@ export function Navbar({
             </div>
 
             {/* Drawer Body */}
-            <div className="flex-1 overflow-y-auto px-5 py-6 space-y-7">
+            <div className="flex-1 overflow-y-auto scroll-touch px-5 py-6 space-y-7">
               {/* Store Departments Section */}
               <div className="space-y-2.5">
                 <div className="px-2 text-xs font-semibold text-neutral-500 dark:text-neutral-400">
@@ -396,6 +403,12 @@ export function Navbar({
                     </span>
                   </span>
                 </button>
+
+                <PWAInstallButton
+                  t={t}
+                  variant="drawer"
+                  onActionStart={() => setDrawerOpen(false)}
+                />
               </div>
 
               {/* Language & Theme Controls */}

@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import type { CategoryId, TranslationStrings } from '../data/translations';
 import { ProductIllustration } from './ProductIllustration';
 import type { IllustrationKey } from '../data/catalog';
+import { safeScrollIntoView } from '../utils/dom';
 
 interface ShowcaseCarouselProps {
   t: TranslationStrings;
@@ -36,10 +37,7 @@ export function ShowcaseCarousel({ t, onSelectCategory }: ShowcaseCarouselProps)
   const handleSlideClick = (cat: CategoryId) => {
     onSelectCategory(cat);
     requestAnimationFrame(() => {
-      const target = document.getElementById('catalog-root');
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+      safeScrollIntoView(document.getElementById('catalog-root'), 'start');
     });
   };
 

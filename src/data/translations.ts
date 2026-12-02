@@ -31,6 +31,13 @@ export interface TranslationStrings {
     cart: string;
     account: string;
   };
+  pwa: {
+    installButton: string;
+    installShort: string;
+    iosTitle: string;
+    iosStep1: string;
+    iosStep2: string;
+  };
   account: {
     triggerLabel: string;
     modalTitle: string;
@@ -176,6 +183,13 @@ export const TRANSLATIONS: Record<Language, TranslationStrings> = {
       search: 'گەڕان',
       cart: 'سەبەتە',
       account: 'هەژمار',
+    },
+    pwa: {
+      installButton: 'دابەزاندنی بەرنامە',
+      installShort: 'دابەزاندن',
+      iosTitle: 'دابەزاندن لەسەر ئایفۆن',
+      iosStep1: '١. دوگمەی Share لە خوارەوەی Safari دابگرە.',
+      iosStep2: '٢. بڕۆ خوارەوە و «Add to Home Screen» هەڵبژێرە.',
     },
     account: {
       triggerLabel: 'دروستکردنی ئەکاونت',
@@ -362,6 +376,13 @@ export const TRANSLATIONS: Record<Language, TranslationStrings> = {
       cart: 'السلة',
       account: 'الحساب',
     },
+    pwa: {
+      installButton: 'تثبيت التطبيق',
+      installShort: 'تثبيت',
+      iosTitle: 'التثبيت على آيفون',
+      iosStep1: '١. اضغط على زر المشاركة (Share) في شريط Safari.',
+      iosStep2: '٢. مرّر للأسفل واختر «Add to Home Screen».',
+    },
     account: {
       triggerLabel: 'إنشاء حساب',
       modalTitle: 'إنشاء حساب',
@@ -546,6 +567,13 @@ export const TRANSLATIONS: Record<Language, TranslationStrings> = {
       search: 'Search',
       cart: 'Cart',
       account: 'Account',
+    },
+    pwa: {
+      installButton: 'Install App',
+      installShort: 'Install',
+      iosTitle: 'Install on iPhone / iPad',
+      iosStep1: '1. Tap the Share button in the Safari toolbar.',
+      iosStep2: '2. Scroll down and tap "Add to Home Screen".',
     },
     account: {
       triggerLabel: 'Create Account',

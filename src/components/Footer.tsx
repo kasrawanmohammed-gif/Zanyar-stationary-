@@ -1,5 +1,6 @@
 import { CATEGORY_ORDER } from '../data/catalog';
 import type { CategoryId, TranslationStrings } from '../data/translations';
+import { safeScrollIntoView } from '../utils/dom';
 import { BrandLogo } from './BrandLogo';
 
 interface FooterProps {
@@ -11,15 +12,12 @@ export function Footer({ t, onSelectCategory }: FooterProps) {
   const handleJump = (catId: CategoryId) => {
     onSelectCategory(catId);
     requestAnimationFrame(() => {
-      const target = document.getElementById('catalog-root');
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+      safeScrollIntoView(document.getElementById('catalog-root'), 'start');
     });
   };
 
   return (
-    <footer className="border-t border-neutral-200 dark:border-white/10 bg-[#FAFAFB] dark:bg-[#0D0D0F] transition-colors duration-200">
+    <footer className="overflow-x-hidden border-t border-neutral-200 dark:border-white/10 bg-[#FAFAFB] dark:bg-[#0D0D0F] transition-colors duration-200">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12">
           {/* Brand Column with Toucan Hexagon Logo */}
