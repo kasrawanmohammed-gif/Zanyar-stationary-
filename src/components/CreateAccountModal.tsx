@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { CheckCircle2, Eye, EyeOff, LogOut, UserPlus, X } from 'lucide-react';
 import type { TranslationStrings } from '../data/translations';
 import { useBodyScrollLock } from '../utils/dom';
+import { PWAInstallButton } from './PWAInstallButton';
 
 export interface CustomerAccount {
   name: string;
@@ -224,6 +225,8 @@ export function CreateAccountModal({
             </button>
           </form>
         )}
+
+        <PWAInstallButton t={t} variant="accountFooter" />
       </div>
     </div>
   );

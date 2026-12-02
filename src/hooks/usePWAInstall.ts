@@ -5,65 +5,130 @@ interface BeforeInstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>;
 }
 
-export function usePWAInstall() {
-  const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
-  const [isInstalled, setIsInstalled] = useState(false);
-  const [isIOS, setIsIOS] = useState(false);
+interface PWAState {
+  deferredPrompt: BeforeInstallPromptEvent | null;
+  isInstalled: boolean;
+  isIOS: boolean;
+  isBannerDismissed: boolean;
+}
 
-  useEffect(() => {
+const DISMISS_KEY = 'zanyar_pwa_banner_dismissed';
+
+function getInitialState(): PWAState {
+  let isInstalled = false;
+  let isIOS = false;
+  let isBannerDismissed = false;
+
+  if (typeof window !== 'undefined') {
     try {
       const matchesStandalone =
         typeof window.matchMedia === 'function' &&
         window.matchMedia('(display-mode: standalone)').matches;
       const iosStandalone =
         (window.navigator as unknown as { standalone?: boolean }).standalone === true;
-      setIsInstalled(Boolean(matchesStandalone || iosStandalone));
+      isInstalled = Boolean(matchesStandalone || iosStandalone);
 
       const ua = (window.navigator.userAgent || '').toLowerCase();
-      setIsIOS(/iphone|ipad|ipod/.test(ua));
+      isIOS = /iphone|ipad|ipod/.test(ua);
+
+      isBannerDismissed = window.sessionStorage?.getItem(DISMISS_KEY) === '1';
     } catch {
-      // Ignore detection errors on restricted WebViews
+      // Ignore restricted WebView storage/media errors
     }
+  }
 
-    const handleBeforeInstallPrompt = (e: Event) => {
-      e.preventDefault();
-      setDeferredPrompt(e as BeforeInstallPromptEvent);
+  return {
+    deferredPrompt: null,
+    isInstalled,
+    isIOS,
+    isBannerDismissed,
+  };
+}
+
+let sharedState: PWAState = getInitialState();
+let initialized = false;
+const listeners = new Set<() => void>();
+
+function notifyListeners() {
+  listeners.forEach((listener) => listener());
+}
+
+function ensureGlobalListeners() {
+  if (initialized || typeof window === 'undefined') return;
+  initialized = true;
+
+  window.addEventListener('beforeinstallprompt', (e: Event) => {
+    e.preventDefault();
+    sharedState = {
+      ...sharedState,
+      deferredPrompt: e as BeforeInstallPromptEvent,
     };
+    notifyListeners();
+  });
 
-    const handleAppInstalled = () => {
-      setIsInstalled(true);
-      setDeferredPrompt(null);
+  window.addEventListener('appinstalled', () => {
+    sharedState = {
+      ...sharedState,
+      isInstalled: true,
+      deferredPrompt: null,
     };
+    notifyListeners();
+  });
+}
 
-    window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
-    window.addEventListener('appinstalled', handleAppInstalled);
+export function usePWAInstall() {
+  const [state, setState] = useState<PWAState>(sharedState);
 
+  useEffect(() => {
+    ensureGlobalListeners();
+    const sync = () => setState(sharedState);
+    listeners.add(sync);
+    sync();
     return () => {
-      window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
-      window.removeEventListener('appinstalled', handleAppInstalled);
+      listeners.delete(sync);
     };
   }, []);
 
   const install = async (): Promise<boolean> => {
-    if (!deferredPrompt) return false;
+    const promptEvent = sharedState.deferredPrompt;
+    if (!promptEvent) return false;
     try {
-      await deferredPrompt.prompt();
-      const { outcome } = await deferredPrompt.userChoice;
+      await promptEvent.prompt();
+      const { outcome } = await promptEvent.userChoice;
       if (outcome === 'accepted') {
-        setIsInstalled(true);
-        setDeferredPrompt(null);
+        sharedState = {
+          ...sharedState,
+          isInstalled: true,
+          deferredPrompt: null,
+        };
+        notifyListeners();
         return true;
       }
     } catch {
-      // Ignore user prompt cancellations or unsupported WebView errors
+      // Ignore prompt cancellation or unsupported browser errors
     }
     return false;
   };
 
+  const dismissBanner = () => {
+    try {
+      window.sessionStorage?.setItem(DISMISS_KEY, '1');
+    } catch {
+      // Ignore storage errors
+    }
+    sharedState = {
+      ...sharedState,
+      isBannerDismissed: true,
+    };
+    notifyListeners();
+  };
+
   return {
-    isInstallable: Boolean(deferredPrompt),
-    isInstalled,
-    isIOS,
+    isInstallable: Boolean(state.deferredPrompt),
+    isInstalled: state.isInstalled,
+    isIOS: state.isIOS,
+    isBannerDismissed: state.isBannerDismissed,
     install,
+    dismissBanner,
   };
 }

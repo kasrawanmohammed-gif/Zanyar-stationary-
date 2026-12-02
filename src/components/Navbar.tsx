@@ -235,9 +235,6 @@ export function Navbar({
               </button>
             </div>
 
-            {/* Compact Install App Button (shown only when browser triggers installability) */}
-            <PWAInstallButton t={t} variant="header" />
-
             {/* Subtle Create Account Button in Header */}
             <button
               type="button"

@@ -22,6 +22,7 @@ import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
 import { Navbar } from './components/Navbar';
 import { ProductCard } from './components/ProductCard';
+import { PWAInstallButton } from './components/PWAInstallButton';
 import { ShowcaseCarousel } from './components/ShowcaseCarousel';
 import { CATALOG_ITEMS, CATEGORY_ORDER, type CatalogItem } from './data/catalog';
 import { TRANSLATIONS, type CategoryId, type Language } from './data/translations';
@@ -326,6 +327,9 @@ export default function App() {
         {showShowcase && (
           <ShowcaseCarousel t={t} onSelectCategory={setActiveCategory} />
         )}
+
+        {/* Sleek Dismissible Install App Strip (when not standalone & installable/iOS) */}
+        <PWAInstallButton t={t} variant="banner" />
 
         {/* Product & Services Catalog */}
         <div

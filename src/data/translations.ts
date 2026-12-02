@@ -34,9 +34,14 @@ export interface TranslationStrings {
   pwa: {
     installButton: string;
     installShort: string;
+    bannerSubtitle: string;
+    dismissLabel: string;
     iosTitle: string;
     iosStep1: string;
     iosStep2: string;
+    browserTitle: string;
+    browserStep1: string;
+    browserStep2: string;
   };
   account: {
     triggerLabel: string;
@@ -185,11 +190,16 @@ export const TRANSLATIONS: Record<Language, TranslationStrings> = {
       account: 'هەژمار',
     },
     pwa: {
-      installButton: 'دابەزاندنی بەرنامە',
+      installButton: 'دابەزاندنی ئەپ',
       installShort: 'دابەزاندن',
+      bannerSubtitle: 'بە خێرایی وەک ئەپ لەسەر شاشەی مۆبایلەکەت بیکەرەوە',
+      dismissLabel: 'داخستن',
       iosTitle: 'دابەزاندن لەسەر ئایفۆن',
       iosStep1: '١. دوگمەی Share لە خوارەوەی Safari دابگرە.',
       iosStep2: '٢. بڕۆ خوارەوە و «Add to Home Screen» هەڵبژێرە.',
+      browserTitle: 'دابەزاندنی ئەپ',
+      browserStep1: '١. لیستی مینیوی بڕاوزەرەکەت (⋮ یان ⋯) بکەرەوە.',
+      browserStep2: '٢. «Install app» یان «Add to Home screen» هەڵبژێرە.',
     },
     account: {
       triggerLabel: 'دروستکردنی ئەکاونت',
@@ -379,9 +389,14 @@ export const TRANSLATIONS: Record<Language, TranslationStrings> = {
     pwa: {
       installButton: 'تثبيت التطبيق',
       installShort: 'تثبيت',
+      bannerSubtitle: 'وصول أسرع وتجربة تطبيق متكاملة على شاشة هاتفك',
+      dismissLabel: 'إغلاق',
       iosTitle: 'التثبيت على آيفون',
       iosStep1: '١. اضغط على زر المشاركة (Share) في شريط Safari.',
       iosStep2: '٢. مرّر للأسفل واختر «Add to Home Screen».',
+      browserTitle: 'تثبيت التطبيق',
+      browserStep1: '١. افتح قائمة المتصفح (⋮ أو ⋯).',
+      browserStep2: '٢. اختر «تثبيت التطبيق» أو «الإضافة إلى الشاشة الرئيسية».',
     },
     account: {
       triggerLabel: 'إنشاء حساب',
@@ -571,9 +586,14 @@ export const TRANSLATIONS: Record<Language, TranslationStrings> = {
     pwa: {
       installButton: 'Install App',
       installShort: 'Install',
+      bannerSubtitle: 'Quick access from your home screen like a native app',
+      dismissLabel: 'Dismiss',
       iosTitle: 'Install on iPhone / iPad',
       iosStep1: '1. Tap the Share button in the Safari toolbar.',
       iosStep2: '2. Scroll down and tap "Add to Home Screen".',
+      browserTitle: 'Install App',
+      browserStep1: '1. Open your browser menu (⋮ or ⋯).',
+      browserStep2: '2. Tap "Install app" or "Add to Home Screen".',
     },
     account: {
       triggerLabel: 'Create Account',
