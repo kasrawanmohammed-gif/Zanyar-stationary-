@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ku" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zanyar Stationery | پەڕاوگەی زانیار | قرطاسية زانيار</title>
+    <meta name="description" content="Zanyar Stationery (پەڕاوگەی زانیار / قرطاسية زانيار) — School supplies, office essentials, printing & photocopying services, and art materials." />
+    <meta property="og:title" content="Zanyar Stationery | پەڕاوگەی زانیار" />
+    <meta property="og:description" content="School supplies, office essentials, printing & photocopying services, and fine art materials." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      (function () {
+        try {
+          var manual = localStorage.getItem('zanyar_theme_manual');
+          var isDark = true;
+          if (manual === 'dark') {
+            isDark = true;
+          } else if (manual === 'light') {
+            isDark = false;
+          } else {
+            var hourStr = new Intl.DateTimeFormat('en-US', {
+              timeZone: 'Asia/Baghdad',
+              hour: 'numeric',
+              hourCycle: 'h23'
+            }).format(new Date());
+            var hour = parseInt(hourStr, 10) % 24;
+            if (isNaN(hour)) {
+              var now = new Date();
+              hour = (now.getUTCHours() + 3) % 24;
+            }
+            isDark = hour >= 18 || hour < 6;
+          }
+          document.documentElement.classList.toggle('dark', isDark);
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-white text-neutral-900 dark:bg-[#111111] dark:text-neutral-100 antialiased selection:bg-[#F37021]/25 selection:text-[#F37021]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

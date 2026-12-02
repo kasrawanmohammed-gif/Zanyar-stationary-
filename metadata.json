@@ -1,0 +1,6 @@
+{
+  "name": "Zanyar Stationery",
+  "description": "Zanyar Stationery (پەڕاوگەی زانیار / قرطاسية زانيار) — School supplies, office essentials, printing & photocopying services, and fine art materials.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
